@@ -1,4 +1,4 @@
-@@ -1,52 +1,441 @@
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -220,6 +220,23 @@ footer a{color:var(--gold)}
 
   <form id="flightForm">
     <h2>Search Your Flight</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:18px;">
+  <label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal; margin:0; cursor:pointer;">
+    <input type="radio" name="trip" value="One-way" checked> One-way
+  </label>
+  <label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal; margin:0; cursor:pointer;">
+    <input type="radio" name="trip" value="Return"> Return
+  </label>
+  <label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal; margin:0; cursor:pointer;">
+    <input type="radio" name="trip" value="Multi-city"> Multi-city
+  </label>
+  <label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal; margin:0; cursor:pointer;">
+    <input type="checkbox" id="flexibleDates" value="Flexible"> Flexible
+  </label>
+  <label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal; margin:0; cursor:pointer;">
+    <input type="checkbox" id="directOnly" value="Direct"> Direct
+  </label>
+</div>
     <div class="form-grid">
       <label>Departure From
         <select id="origin" required>
