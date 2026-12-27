@@ -6,7 +6,189 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sofia Travel Pakistan | Flights & Hotels</title>
 <meta name="description" content="Sofia Travel Pakistan - Domestic and international flight ticketing and hotel booking enquiries.">
-<style>
+<style.flight-search-card {
+  max-width: 960px;
+  margin: 24px auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(16, 39, 70, 0.12);
+  border-top: 4px solid var(--gold);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.trip-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.trip-tab {
+  padding: 8px 16px;
+  border: 1.5px solid #d5e1ee;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.trip-tab.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.trip-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.trip-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.flight-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid #d5e1ee;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.add-leg-btn {
+  display: none;
+  margin-bottom: 16px;
+  background: none;
+  border: 1.5px dashed var(--blue);
+  color: var(--blue);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-leg-btn {
+  background: #fbeaea;
+  color: #b42318;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.passengers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  padding: 14px;
+  background: var(--light);
+  border-radius: 10px;
+}
+
+.pax-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d5e1ee;
+}
+
+.pax-label strong {
+  display: block;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.pax-label small {
+  font-size: 12px;
+  color: #5b6d82;
+}
+
+.pax-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pax-controls button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--blue);
+  background: #ffffff;
+  color: var(--blue);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pax-controls span {
+  min-width: 18px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.search-submit-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.search-submit-btn:hover {
+  opacity: 0.92;
+}>
 :root {
   --navy:#102746;
   --blue:#1769aa;
@@ -14,7 +196,113 @@
   --light:#f3f7fc;
 }
 *{box-sizing:border-box}
-body{
+<section class="flight-search-card" aria-label="Flight Search">
+  <form id="flightForm">
+    <!-- Trip Type -->
+    <div class="trip-tabs" role="tablist">
+      <button type="button" class="trip-tab active" data-trip="Return">Return</button>
+      <button type="button" class="trip-tab" data-trip="One Way">One Way</button>
+      <button type="button" class="trip-tab" data-trip="Multi-City">Multi-City</button>
+    </div>
+
+    <!-- Flexible & Direct -->
+    <div class="trip-checks">
+      <label><input type="checkbox" id="flexibleDates"> Flexible dates (±3 days)</label>
+      <label><input type="checkbox" id="directOnly"> Direct flights only</label>
+    </div>
+
+    <!-- Flight Legs -->
+    <div id="legsContainer">
+      <div class="flight-row leg-row">
+        <div class="field">
+          <label>From</label>
+          <input type="text" name="from[]" placeholder="e.g. LHE / Lahore" required>
+        </div>
+        <div class="field">
+          <label>To</label>
+          <input type="text" name="to[]" placeholder="e.g. DXB / Dubai" required>
+        </div>
+        <div class="field">
+          <label>Departure</label>
+          <input type="date" name="depart[]" required>
+        </div>
+        <div class="field return-field">
+          <label>Return</label>
+          <input type="date" id="returnDate">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="addLegBtn" class="add-leg-btn">+ Add another flight</button>
+
+    <!-- Passengers -->
+    <div class="passengers-grid">
+      <div class="pax-box">
+        <div class="pax-label"><strong>Adult</strong><small>16+ yrs</small></div>
+        <div class="pax-controls">
+          <button type="button" data-pax="adult" data-delta="-1">−</button>
+          <span id="pax-adult">1</span>
+          <button type="button" data-pax="adult" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="pax-box">
+        <div class="pax-label"><strong>Youth</strong><small>11–15 yrs</small></div>
+        <div class="pax-controls">
+          <button type="button" data-pax="youth" data-delta="-1">−</button>
+          <span id="pax-youth">0</span>
+          <button type="button" data-pax="youth" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="pax-box">
+        <div class="pax-label"><strong>Child</strong><small>2–10 yrs</small></div>
+        <div class="pax-controls">
+          <button type="button" data-pax="child" data-delta="-1">−</button>
+          <span id="pax-child">0</span>
+          <button type="button" data-pax="child" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="pax-box">
+        <div class="pax-label"><strong>Infant</strong><small>0–2 yrs</small></div>
+        <div class="pax-controls">
+          <button type="button" data-pax="infant" data-delta="-1">−</button>
+          <span id="pax-infant">0</span>
+          <button type="button" data-pax="infant" data-delta="1">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Airline & Cabin Class -->
+    <div class="flight-row">
+      <div class="field">
+        <label for="airline">Airline</label>
+        <select id="airline">
+          <option value="Any Airline">Any Airline</option>
+          <option value="PIA">PIA</option>
+          <option value="Airblue">Airblue</option>
+          <option value="SereneAir">SereneAir</option>
+          <option value="AirSial">AirSial</option>
+          <option value="Emirates">Emirates</option>
+          <option value="Qatar Airways">Qatar Airways</option>
+          <option value="Etihad Airways">Etihad Airways</option>
+          <option value="Saudia">Saudia</option>
+          <option value="flydubai">flydubai</option>
+          <option value="Turkish Airlines">Turkish Airlines</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cabinClass">Cabin Class</label>
+        <select id="cabinClass">
+          <option value="Economy">Economy</option>
+          <option value="Premium Economy">Premium Economy</option>
+          <option value="Business">Business</option>
+          <option value="First">First</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="search-submit-btn">Send Flight Enquiry on WhatsApp</button>
+  </form>
+</section>{
   margin:0;
   font-family:Arial,sans-serif;
   color:#17283d;
@@ -176,7 +464,97 @@ footer a{color:var(--gold)}
     <a href="#contact">Contact Us</a>
   </div>
 </nav>
-</header>
+</<script>
+  (() => {
+    const WHATSAPP_NUMBER = "923001234567"; // Replace with your number
+    let tripType = "Return";
+    const pax = { adult: 1, youth: 0, child: 0, infant: 0 };
+
+    const tabs = document.querySelectorAll(".trip-tab");
+    const legsContainer = document.getElementById("legsContainer");
+    const addLegBtn = document.getElementById("addLegBtn");
+    const returnField = document.querySelector(".return-field");
+    const returnDateInput = document.getElementById("returnDate");
+
+    // Trip type switching
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        tripType = tab.dataset.trip;
+
+        returnField.style.display = tripType === "Return" ? "block" : "none";
+        returnDateInput.required = tripType === "Return";
+        addLegBtn.style.display = tripType === "Multi-City" ? "inline-block" : "none";
+
+        if (tripType !== "Multi-City") {
+          const extraLegs = legsContainer.querySelectorAll(".extra-leg");
+          extraLegs.forEach(el => el.remove());
+        }
+      });
+    });
+
+    // Add multi-city leg
+    addLegBtn.addEventListener("click", () => {
+      const row = document.createElement("div");
+      row.className = "flight-row leg-row extra-leg";
+      row.innerHTML = `
+        <div class="field">
+          <label>From</label>
+          <input type="text" name="from[]" placeholder="e.g. DXB / Dubai" required>
+        </div>
+        <div class="field">
+          <label>To</label>
+          <input type="text" name="to[]" placeholder="e.g. JED / Jeddah" required>
+        </div>
+        <div class="field">
+          <label>Departure</label>
+          <input type="date" name="depart[]" required>
+        </div>
+        <button type="button" class="remove-leg-btn">Remove</button>
+      `;
+      row.querySelector(".remove-leg-btn").addEventListener("click", () => row.remove());
+      legsContainer.appendChild(row);
+    });
+
+    // Passenger counters
+    document.querySelectorAll(".pax-controls button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.pax;
+        const delta = Number(btn.dataset.delta);
+        const min = type === "adult" ? 1 : 0;
+        pax[type] = Math.max(min, pax[type] + delta);
+        document.getElementById(`pax-${type}`).textContent = pax[type];
+      });
+    });
+
+    // Submit -> WhatsApp message
+    document.getElementById("flightForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const froms = [...document.getElementsByName("from[]")].map(i => i.value.trim());
+      const tos = [...document.getElementsByName("to[]")].map(i => i.value.trim());
+      const departs = [...document.getElementsByName("depart[]")].map(i => i.value);
+
+      const legsText = froms.map((f, i) => `Flight ${i + 1}: ${f} → ${tos[i]} (${departs[i]})`).join("\n");
+      const retText = tripType === "Return" && returnDateInput.value ? `\nReturn Date: ${returnDateInput.value}` : "";
+      const flex = document.getElementById("flexibleDates").checked ? "Yes" : "No";
+      const direct = document.getElementById("directOnly").checked ? "Yes" : "No";
+      const airline = document.getElementById("airline").value;
+      const cabin = document.getElementById("cabinClass").value;
+
+      const msg =
+        `Assalam-o-Alaikum Sofia Travel,\n` +
+        `Trip Type: ${tripType}\n` +
+        `${legsText}${retText}\n` +
+        `Flexible Dates: ${flex} | Direct Only: ${direct}\n` +
+        `Passengers: Adult (16+): ${pax.adult}, Youth (11-15): ${pax.youth}, Child (2-10): ${pax.child}, Infant (0-2): ${pax.infant}\n` +
+        `Airline: ${airline}\n` +
+        `Cabin Class: ${cabin}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+  })();
+</script>>
 
 <div class="hero" id="home">
   <h1>Your Journey, <span class="gold">Our Priority</span></h1>
@@ -283,7 +661,21 @@ footer a{color:var(--gold)}
       </label>
       <label>Preferred Airline
         <input id="airline" placeholder="Any preferred airline?">
-      </label>
+      </lab<select id="airline">
+  <option value="Any Airline">Any Airline</option>
+  <option value="PIA">PIA</option>
+  <option value="Airblue">Airblue</option>
+  <option value="SereneAir">SereneAir</option>
+  <option value="AirSial">AirSial</option>
+  <option value="Fly Jinnah">Fly Jinnah</option>
+  <option value="Emirates">Emirates</option>
+  <option value="Qatar Airways">Qatar Airways</option>
+  <option value="Etihad Airways">Etihad Airways</option>
+  <option value="Saudia">Saudia</option>
+  <option value="flydubai">flydubai</option>
+  <option value="Oman Air">Oman Air</option>
+  <option value="Turkish Airlines">Turkish Airlines</option>
+</select>el>
     </div>
     <button class="submit" type="submit">Send Flight Enquiry</button>
   </form>
